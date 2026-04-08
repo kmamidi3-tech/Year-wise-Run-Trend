@@ -1,0 +1,31 @@
+def yearly_trend(data):
+    # Access the dictionary of years and runs
+    yearly = data["yearly_runs"]
+    
+    print("\nYear-wise Run Trend")
+    print("-" * 25)
+    
+    # Loop through years in chronological order
+    for year in sorted(yearly):
+        print(f"{year}: {yearly[year]} runs")
+    
+    # Find the year with the highest value (runs)
+    best_year = max(yearly, key=yearly.get)
+    
+    print("-" * 25)
+    print(f"Best Year: {best_year} ({yearly[best_year]} runs)")
+
+# Sample data dictionary to test the code
+player_stats = {
+    "yearly_runs": {
+        2021: 850,
+        2022: 1200,
+        2023: 950,
+        2024: 1400,
+        2025: 1100
+    }
+}
+
+# Run the function
+if __name__ == "__main__":
+    yearly_trend(player_stats)
